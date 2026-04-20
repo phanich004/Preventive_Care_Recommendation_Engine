@@ -1,0 +1,17 @@
+pandas
+scikit-learn
+scikit-surprise
+sentence-transformers
+chromadb
+langchain
+langchain-community
+plotly
+dash
+fastapi
+uvicorn
+gunicorn
+prometheus-client
+ollama
+faker
+numpy
+matplotlib

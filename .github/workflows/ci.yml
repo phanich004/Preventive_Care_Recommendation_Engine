@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install \
+            fastapi uvicorn httpx pytest \
+            pandas numpy scikit-learn joblib \
+            dash plotly pydantic
+
+      - name: Lint with ruff
+        run: |
+          pip install ruff
+          ruff check api engine data tests dashboard --output-format=github
+
+      - name: Run pytest
+        env:
+          # Tests mustn't hit the real LLM / Chroma / network
+          PCRE_PATIENTS_CSV: data/patients.csv
+        run: |
+          pytest -v --tb=short

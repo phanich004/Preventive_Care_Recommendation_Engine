@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.claude/
+
+# Secrets
+.env
+.env.*
+
+# Runtime artifacts (regenerated on first run)
+data/pcre.db
+data/pcre.db-journal
+data/pcre.db-wal
+data/pcre.db-shm
+data/nhanes_cache/
+engine/chroma_db/
+engine/explain_cache/
+
+# Logs
+*.log
+/tmp/pcre_*.log

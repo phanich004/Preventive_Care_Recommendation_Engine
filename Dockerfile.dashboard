@@ -1,0 +1,38 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+        dash plotly gunicorn \
+        pandas numpy scikit-learn joblib \
+        chromadb sentence-transformers ollama
+
+COPY dashboard/ ./dashboard/
+COPY engine/    ./engine/
+COPY data/      ./data/
+
+# Non-root user
+RUN useradd --create-home --shell /usr/sbin/nologin --uid 10002 pcre \
+    && chown -R pcre:pcre /app
+USER pcre
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PCRE_OLLAMA_HOST=http://ollama:11434
+
+EXPOSE 8050
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8050/ || exit 1
+
+# gunicorn serving the Flask server exposed via `server = app.server`
+CMD ["gunicorn", "dashboard.app:server", \
+     "--bind", "0.0.0.0:8050", \
+     "--workers", "2", \
+     "--threads", "4", \
+     "--access-logfile", "-", \
+     "--timeout", "120"]

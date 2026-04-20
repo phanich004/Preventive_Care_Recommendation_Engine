@@ -1,0 +1,83 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: pcre-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # One-shot: pull the default model on first startup
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: >
+      sh -c "OLLAMA_HOST=http://ollama:11434 ollama pull ${PCRE_OLLAMA_MODEL:-llama3.2}"
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: pcre-api
+    ports:
+      - "8000:8000"
+    environment:
+      PCRE_OLLAMA_HOST: http://ollama:11434
+      PCRE_OLLAMA_MODEL: ${PCRE_OLLAMA_MODEL:-llama3.2}
+      PCRE_PATIENTS_CSV: ${PCRE_PATIENTS_CSV:-data/patients.csv}
+      PCRE_SVD_MODEL:   ${PCRE_SVD_MODEL:-engine/svd_model.pkl}
+      PCRE_API_KEY:     ${PCRE_API_KEY:-}
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ./engine/chroma_db:/app/engine/chroma_db
+      - ./engine/guidelines:/app/engine/guidelines
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: pcre-dashboard
+    ports:
+      - "8050:8050"
+    environment:
+      PCRE_OLLAMA_HOST: http://ollama:11434
+      PCRE_OLLAMA_MODEL: ${PCRE_OLLAMA_MODEL:-llama3.2}
+      PCRE_PATIENTS_CSV: ${PCRE_PATIENTS_CSV:-data/patients.csv}
+      PCRE_SVD_MODEL:   ${PCRE_SVD_MODEL:-engine/svd_model.pkl}
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./engine/chroma_db:/app/engine/chroma_db
+      - ./engine/guidelines:/app/engine/guidelines
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8050/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  ollama-data:

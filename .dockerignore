@@ -1,0 +1,15 @@
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.ruff_cache
+.ipynb_checkpoints
+notebooks/*.ipynb
+.git
+.github
+.venv
+venv
+*.egg-info
+data/nhanes_cache
+engine/chroma_db/chroma.sqlite3
+tests

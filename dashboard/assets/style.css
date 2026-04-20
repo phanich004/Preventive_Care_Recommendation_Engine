@@ -1,0 +1,444 @@
+/* ---- PCRE dashboard — global styles ------------------------------------- */
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --accent: #f97316;
+  --success: #10b981;
+  --muted: #6b7280;
+  --text: #111827;
+  --subtle: #9ca3af;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --warn-bg: #fffbeb;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(17, 24, 39, 0.08), 0 2px 4px -2px rgba(17, 24, 39, 0.06);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- Top bar ------------------------------------------------------------ */
+.pcre-topbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.pcre-brand h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pcre-brand .subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.pcre-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pcre-stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  min-width: 110px;
+}
+
+.pcre-stat .label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.pcre-stat .value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.pcre-stat .value.ok   { color: var(--success); }
+.pcre-stat .value.warn { color: var(--accent); }
+
+/* ---- Page layout -------------------------------------------------------- */
+.pcre-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  .pcre-page { grid-template-columns: 1fr; }
+}
+
+/* ---- Card --------------------------------------------------------------- */
+.pcre-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.pcre-card h3 {
+  margin: 0 0 14px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---- Patient picker + slider ------------------------------------------- */
+.pcre-picker label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+.pcre-picker label:first-child { margin-top: 0; }
+
+.Select-control,
+.pcre-picker .Select-control { border-color: var(--border-strong) !important; border-radius: var(--radius-sm) !important; }
+.Select-menu-outer { border-radius: var(--radius-sm) !important; border-color: var(--border-strong) !important; box-shadow: var(--shadow-md) !important; }
+
+/* ---- Patient profile ---------------------------------------------------- */
+.pcre-profile-id {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.pcre-profile-sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+.pcre-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.pcre-row:last-child { border-bottom: none; }
+.pcre-row .k { color: var(--muted); }
+.pcre-row .v { font-weight: 600; color: var(--text); }
+
+.pcre-flag-pos { color: var(--danger); font-weight: 600; }
+.pcre-flag-neg { color: var(--muted); }
+
+/* ---- Recommendation card ----------------------------------------------- */
+.pcre-rec {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-left-color 0.15s;
+}
+.pcre-rec.rule-match {
+  border-left-color: var(--success);
+}
+
+.pcre-rec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pcre-rec-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pcre-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.pcre-badge.match { background: #d1fae5; color: #065f46; }
+.pcre-badge.model { background: #e0e7ff; color: #3730a3; }
+.pcre-badge.grade { background: #fef3c7; color: #92400e; margin-left: 6px; }
+
+.pcre-rec-score {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+.pcre-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.pcre-btn:hover   { background: var(--primary-dark); }
+.pcre-btn:active  { transform: translateY(1px); }
+.pcre-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pcre-btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+.pcre-btn-ghost:hover { background: #eff6ff; }
+
+.pcre-btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---- RAG explanation output -------------------------------------------- */
+.pcre-rag {
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pcre-rag.cached {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+.pcre-rag-markdown h1,
+.pcre-rag-markdown h2,
+.pcre-rag-markdown h3 { font-size: 14px; margin: 10px 0 6px; }
+.pcre-rag-markdown p  { margin: 0 0 8px; }
+.pcre-rag-markdown ul { margin: 4px 0 8px; padding-left: 20px; }
+.pcre-rag-markdown li { margin-bottom: 2px; }
+.pcre-rag-markdown code {
+  background: #e5e7eb;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.pcre-rag-meta {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+.pcre-rag-meta .label { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+.pcre-rag-meta code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11px; }
+.pcre-rag-cached-tag {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pcre-rag-error {
+  background: var(--danger-bg);
+  border: 1px solid #fecaca;
+  color: var(--danger);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* ---- Loading spinner override ------------------------------------------ */
+._dash-loading { color: var(--primary) !important; }
+
+/* ---- CRUD section (add + roster) --------------------------------------- */
+.pcre-crud {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 12px;
+}
+
+.pcre-details { padding: 0; margin-bottom: 16px; }
+.pcre-details-summary {
+  list-style: none;
+  padding: 14px 18px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+.pcre-details-summary::-webkit-details-marker { display: none; }
+.pcre-details-summary::before {
+  content: "▸";
+  color: var(--muted);
+  margin-right: 8px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] > .pcre-details-summary::before {
+  transform: rotate(90deg);
+}
+.pcre-details-body { padding: 4px 18px 18px; border-top: 1px solid var(--border); }
+
+.pcre-hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.pcre-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 12px;
+  margin-top: 6px;
+}
+.pcre-form-field { display: flex; flex-direction: column; }
+.pcre-form-field.wide { grid-column: 1 / -1; max-width: 380px; }
+.pcre-form-field label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.pcre-input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--card);
+}
+.pcre-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.pcre-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.pcre-form-feedback { font-size: 13px; }
+.pcre-form-feedback .ok  { color: var(--success); font-weight: 600; }
+.pcre-form-feedback .err { color: var(--danger);  font-weight: 600; }
+
+/* ---- Roster table ----- */
+.pcre-roster-meta { color: var(--muted); font-size: 12px; }
+.pcre-roster-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.pcre-roster-table th,
+.pcre-roster-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.pcre-roster-table th {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+}
+.pcre-roster-table tbody tr:hover { background: #fafbff; }
+.pcre-roster-table td.mono  { font-family: "SF Mono", Menlo, Consolas, monospace; color: var(--primary); }
+.pcre-roster-table td.muted { color: var(--subtle); font-size: 12px; }
+
+.pcre-btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid #fecaca;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.pcre-btn-danger:hover { background: var(--danger-bg); border-color: var(--danger); }
+
+/* ---- Footer ------------------------------------------------------------- */
+.pcre-footer {
+  padding: 18px 32px 30px;
+  text-align: center;
+  color: var(--subtle);
+  font-size: 12px;
+}
+.pcre-footer code {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
